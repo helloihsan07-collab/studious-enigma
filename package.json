@@ -1,0 +1,43 @@
+{
+  "name": "lumen-grove",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 30-second real-time 3D film built with Three.js, rendered with Remotion and Hyperframes.",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:remotion": "remotion render LumenGrove out/lumen-grove-remotion.mp4 --concurrency=1",
+    "render:remotion:draft": "remotion render LumenGroveDraft out/lumen-grove-draft.mp4",
+    "build:hyperframes": "node scripts/build-hyperframes.mjs",
+    "preview:hyperframes": "npm run build:hyperframes && cd hyperframes && hyperframes preview",
+    "render:hyperframes": "npm run build:hyperframes && cd hyperframes && hyperframes render -o ../out/lumen-grove-hyperframes.mp4",
+    "lint:hyperframes": "npm run build:hyperframes && cd hyperframes && hyperframes lint .",
+    "build:preview": "esbuild preview/main.ts --bundle --format=esm --outfile=preview/main.js",
+    "stills": "npm run build:preview && node scripts/still.mjs",
+    "typecheck": "tsc -p ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/helloihsan07-collab/studious-enigma.git"
+  },
+  "bugs": {
+    "url": "https://github.com/helloihsan07-collab/studious-enigma/issues"
+  },
+  "homepage": "https://github.com/helloihsan07-collab/studious-enigma#readme",
+  "license": "ISC",
+  "dependencies": {
+    "@remotion/cli": "^4.0.551",
+    "gsap": "^3.15.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/three": "^0.188.0",
+    "esbuild": "^0.28.2",
+    "hyperframes": "^0.10.79",
+    "typescript": "^7.1.2"
+  }
+}
