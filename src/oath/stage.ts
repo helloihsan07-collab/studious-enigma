@@ -160,6 +160,8 @@ export class Stage {
   readonly birds: THREE.InstancedMesh;
   private agedParts: THREE.Object3D[] = [];
   private sun = new THREE.DirectionalLight(0xffffff, 3);
+  /** Weak light from beside the lens so faces turned from the sun stay readable. */
+  private fill = new THREE.DirectionalLight(0xffe9d2, 0.7);
   private hemi = new THREE.HemisphereLight(0xffffff, 0xffffff, 1);
   private pts = [new THREE.PointLight(0xffffff, 0), new THREE.PointLight(0xffffff, 0)];
   private fog = new THREE.Fog(0xffffff, 20, 100);
@@ -259,7 +261,7 @@ export class Stage {
     sun.shadow.bias = -0.0004;
     sun.shadow.normalBias = 0.045;
     sun.shadow.radius = 3;
-    s.add(sun, sun.target, this.hemi, ...this.pts, this.sky.mesh);
+    s.add(sun, sun.target, this.fill, this.fill.target, this.hemi, ...this.pts, this.sky.mesh);
 
     for (const o of [this.bread, this.gold, this.purse, this.man, this.lady, this.kid, this.saltPot, this.cup, this.note, this.stack, this.flyer]) shadowed(o);
     this.once = [
@@ -358,6 +360,7 @@ export class Stage {
     this.post.vignette = lerp(a.vignette, b.vignette, k);
     const night = name === "night" ? 1 : to === "night" ? k : name === "sunset" || name === "pink" ? 0.8 : 0;
     this.windows.forEach((w) => w.color.setRGB(lerp(0.045, 2.3, night), lerp(0.022, 1.35, night), lerp(0.012, 0.42, night)));
+    this.fill.intensity = name === "night" ? 0.22 : name === "sunset" ? 0.35 : 0.85;
     this.court.fire.visible = true;
     this.sky.mesh.visible = true;
   }
@@ -393,6 +396,8 @@ export class Stage {
     this.cam.updateProjectionMatrix();
     this.cam.updateMatrixWorld(true);
     this.sky.mesh.position.copy(this.cam.position);
+    this.fill.position.copy(this.cam.position).y += 0.6;
+    this.fill.target.position.set(v[3], v[4], v[5]);
     this.wall.field.eye = this.loose.eye = this.feathers.eye = this.cam.position;
     this.deferred.forEach((f) => f());
     this.deferred = [];

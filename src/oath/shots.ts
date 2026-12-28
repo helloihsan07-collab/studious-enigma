@@ -65,7 +65,7 @@ export const SHOTS: Shot[] = [
       g.act(g.H, { sit: 1, ...ARMS.cross, brow: lerp(-0.75, 0.35, front), lids: t > 6 && t < 8 ? 0.2 : lerp(0.24, 0.1, front), gaze: [shift * 0.42, 0], smile: lerp(-0.7, -0.2, front), pitch: -0.05 - huff * 0.1, yaw: Math.sin(t * 0.8) * 0.05 + (t > 3.4 && t < 4.6 ? 0.25 : 0) * Math.sin(((t - 3.4) / 1.2) * PI) }, 1);
       g.W.at(0.68, 1.1, wf);
       const side = smooth(8.55, 8.85, t) * (1 - smooth(9.3, 9.6, t));
-      g.act(g.W, { sit: 1, ...ARMS.cross, brow: lerp(-0.55, 0.3, front), lids: 0.18, gaze: [side * 0.55, 0], smile: -0.6, pitch: -0.04, yaw: side * 0.28 - (t > 1.4 && t < 2.6 ? 0.2 * Math.sin(((t - 1.4) / 1.2) * PI) : 0) }, 0.4);
+      g.act(g.W, { sit: 1, ...ARMS.fold, brow: lerp(-0.55, 0.3, front), lids: 0.18, gaze: [side * 0.55, 0], smile: -0.6, pitch: -0.04, yaw: side * 0.28 - (t > 1.4 && t < 2.6 ? 0.2 * Math.sin(((t - 1.4) / 1.2) * PI) : 0) }, 0.4);
       backToBack(g, t);
       if (t > 10.2) g.flock(-2, 7.5, -16, t - 10);
       g.shoot(
@@ -212,8 +212,8 @@ export const SHOTS: Shot[] = [
       const cross = smooth(29.2, 29.7, t);
       const wave = 0.5 + 0.5 * Math.sin(t * 3.4);
       g.act(g.H, {
-        L: [lerp(0.26, -0.1, cross), lerp(lerp(-0.1, 0.24 + 0.1 * wave, vow), 0.13, cross), lerp(0.2, 0.27, cross)],
-        R: [lerp(-0.3, 0.11, cross), lerp(lerp(-0.1, 0.52 + 0.22 * wave, vow), 0.2, cross), lerp(0.24, 0.25, cross)],
+        L: [lerp(0.26, -0.15, cross), lerp(lerp(-0.1, 0.24 + 0.1 * wave, vow), 0.17, cross), lerp(0.2, 0.17, cross) + 0.12 * Math.sin(cross * PI)],
+        R: [lerp(-0.3, 0.13, cross), lerp(lerp(-0.1, 0.52 + 0.22 * wave, vow), 0.13, cross), lerp(0.24, 0.235, cross) + 0.12 * Math.sin(cross * PI)],
         point: vow > 0.5 && cross < 0.5,
         curl: 0.7,
         mouth: t > 27 && t < 30.6 ? talk(t) * 1.05 : 0,
@@ -296,7 +296,7 @@ export const SHOTS: Shot[] = [
       g.W.at(wx, wz, down > 0.5 ? R90 : L90);
       const carry = { L: [0.2, 0.35, 0.36], R: [-0.2, 0.35, 0.36], walk: t * 14, walkAmt: 0.8, brow: -0.8 } as const;
       g.act(g.H, down > 0.5 ? { sit: 1, ...ARMS.cross, brow: -0.6 } : { ...carry, L: [0.2, 0.35, 0.36], R: [-0.2, 0.35, 0.36] }, 1);
-      g.act(g.W, down > 0.5 ? { sit: 1, ...ARMS.cross, brow: -0.6 } : { ...carry, L: [0.2, 0.35, 0.36], R: [-0.2, 0.35, 0.36] }, 2);
+      g.act(g.W, down > 0.5 ? { sit: 1, ...ARMS.fold, brow: -0.6 } : { ...carry, L: [0.2, 0.35, 0.36], R: [-0.2, 0.35, 0.36] }, 2);
       g.show(g.wall.group);
       g.stackWall([b, b]);
       g.storm(-1.45, -0.7, 1.45, 0.2, 23.25, 0.45 * (1 - b));
@@ -937,7 +937,7 @@ export const SHOTS: Shot[] = [
         g.H.at(-1.0, 1.0, L90);
         g.act(g.H, { sit: 1, ...ARMS.cross }, 1);
         g.W.at(1.0, 1.0, R90);
-        g.act(g.W, { sit: 1, ...ARMS.cross }, 1);
+        g.act(g.W, { sit: 1, ...ARMS.fold }, 1);
         g.hens[0].at(3.0, 0.4, 2 - t, -t);
         g.fluff(-t * 2.4, 0.2 + back * 0.7, V(0, 0, 0.3), 1 - back);
         g.shoot([115.333, 0.5, 12.6, 5.2, 0.2, 0, 0.9, 46], [117.0, 0.35, 10.6, 4.6, 0.2, 0, 0.7, 45], [117.9, 0.2, 5.4, 4.2, 0.7, 0.6, -0.4, 44]);
@@ -1006,7 +1006,7 @@ function sitApart(g: Stage, t: number) {
   g.H.at(-0.95, 1.0, L90);
   g.act(g.H, { sit: 1, ...ARMS.cross, brow: -0.5 }, 1);
   g.W.at(0.95, 1.0, R90);
-  g.act(g.W, { sit: 1, ...ARMS.cross, brow: -0.5 }, 1);
+  g.act(g.W, { sit: 1, ...ARMS.fold, brow: -0.5 }, 1);
   g.goat.at(0, 5.75, 0.1, t);
 }
 

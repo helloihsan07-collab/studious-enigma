@@ -47,7 +47,9 @@ export interface Pose {
 
 export const ARMS = {
   rest: { L: [0.29, -0.12, 0.08] as V3, R: [-0.29, -0.12, 0.08] as V3 },
-  cross: { L: [-0.1, 0.13, 0.27] as V3, R: [0.11, 0.2, 0.25] as V3, curl: 0.8 },
+  cross: { L: [-0.15, 0.17, 0.17] as V3, R: [0.13, 0.13, 0.235] as V3, curl: 1.35 },
+  /** Folded in front of a cape, so the hands stay outside the cloth. */
+  fold: { L: [-0.07, 0.1, 0.31] as V3, R: [0.07, 0.16, 0.325] as V3, curl: 1.2 },
   lap: { L: [0.08, 0.02, 0.27] as V3, R: [-0.08, 0.02, 0.27] as V3 },
   up: { L: [0.36, 0.62, 0.08] as V3, R: [-0.36, 0.62, 0.08] as V3 },
 };

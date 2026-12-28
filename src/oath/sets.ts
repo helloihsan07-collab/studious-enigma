@@ -1331,8 +1331,11 @@ export class Sky {
             c = mix(c, top, smoothstep(0.18, 0.75, y));
             float az = atan(r.x, -r.z);
             vec2 p = vec2(az*3.6 + time*0.012, y*5.0);
-            float k = cl(p) * smoothstep(0.02, 0.12, y);
-            float under = cl(p + vec2(0.06, 0.22));
+            // Fade into the wrapped copy near az = PI so the sky has no seam.
+            vec2 p2 = p - vec2(6.2831853*3.6, 0.0);
+            float w = smoothstep(2.2, 3.1415, az);
+            float k = mix(cl(p), cl(p2), w) * smoothstep(0.02, 0.12, y);
+            float under = mix(cl(p + vec2(0.06, 0.22)), cl(p2 + vec2(0.06, 0.22)), w);
             vec3 cc = mix(cloud, shade, 0.75*under*(1.0-0.4*k));
             c = mix(c, cc, k*0.92);
             float sd = max(dot(r, normalize(sunDir)), 0.0);
