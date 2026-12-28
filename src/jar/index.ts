@@ -223,10 +223,11 @@ export function createJarFilm(canvas: HTMLCanvasElement, opts: { width: number; 
         keys = [];
       } else {
         cast(g, [buyer], [jar.group, tool]);
-        buyer.place(0, 0.15, 0);
+        buyer.place(0, -0.45, 0);
         const k = smooth(0.2, 1.3, lt);
-        const awe: Arm = [0.6, 0.25, 0.7];
-        const rest: Arm = [0.35, 0.05, 1.0];
+        // Open hands raised in awe, held well away from the jar: he touches nothing.
+        const awe: Arm = [0.75, -0.5, 1.75];
+        const rest: Arm = [0.6, -0.48, 1.85];
         const handsK = smooth(1.6, 3.0, lt);
         buyer.pose({ kneel: k, lean: 0.15 * k, armL: mixArm(mixArm(REST, awe, k), rest, handsK), armR: mixArm(mixArm(REST, awe, k), rest, handsK), headPitch: 0.45 * k });
         tool.position.set(-0.55, 0.02, 0.55);
