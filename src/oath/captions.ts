@@ -23,13 +23,17 @@ const STRONG: [string, number][] = [
 
 const bare = (w: string) => w.toLowerCase().replace(/[^a-z'-]/g, "");
 
-export const CAPTIONS: Caption[] = WORDS.map(([start, end, word], i) => {
-  const next = WORDS[i + 1]?.[0] ?? end + 0.4;
-  return {
-    start,
-    // Hold each word until the next one, but let real pauses breathe.
-    end: Math.min(next, Math.max(end, start + 0.12) + 0.35),
-    text: word.replace(/[,.]$/, ""),
-    strong: STRONG.some(([w, t]) => w === bare(word) && Math.abs(t - start) < 0.35),
-  };
-}).filter((c) => c.start < CARD_AT - 0.05);
+/** One caption per spoken word. */
+export const captionsFrom = (words: [number, number, string][], strong: [string, number][]): Caption[] =>
+  words.map(([start, end, word], i) => {
+    const next = words[i + 1]?.[0] ?? end + 0.4;
+    return {
+      start,
+      // Hold each word until the next one, but let real pauses breathe.
+      end: Math.min(next, Math.max(end, start + 0.12) + 0.35),
+      text: word.replace(/[“”]/g, "").replace(/[,.;]$/, ""),
+      strong: strong.some(([w, t]) => w === bare(word) && Math.abs(t - start) < 0.35),
+    };
+  });
+
+export const CAPTIONS = captionsFrom(WORDS, STRONG).filter((c) => c.start < CARD_AT - 0.05);

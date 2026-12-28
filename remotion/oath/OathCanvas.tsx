@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AbsoluteFill, continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
-import { createOathFilm, type OathFilm } from "../../src/oath";
+import type { OathFilm, Size } from "../../src/oath";
 
 /** Hosts the Three.js story; each frame is staged from frame / fps alone. */
-export const OathCanvas: React.FC = () => {
+export const OathCanvas: React.FC<{ create: (canvas: HTMLCanvasElement, size: Size) => OathFilm }> = ({ create }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -14,7 +14,7 @@ export const OathCanvas: React.FC = () => {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const film = createOathFilm(canvas, { width, height });
+    const film = create(canvas, { width, height });
     let cancelled = false;
     film.ready.then(() => {
       if (cancelled) return;
@@ -26,7 +26,7 @@ export const OathCanvas: React.FC = () => {
       filmRef.current = null;
       film.dispose();
     };
-  }, [width, height]);
+  }, [create, width, height]);
 
   useLayoutEffect(() => {
     if (!ready || !filmRef.current) return;

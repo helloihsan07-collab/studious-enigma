@@ -4,7 +4,7 @@ import { type Actor, type Pose, ARMS, hanifa, husband, sufyan, townsman, wife } 
 import { Bird, CushionField, CushionWall, Feathers, Goat, Hen, Imp, M, V, burntBread, clayPot, coin, cushion, ell, hash, mesh, pouch, puppet } from "./props";
 import { Courtyard, HanifaRoom, RoofTop, Sky, Street, SufyanRoom, lowDesk } from "./sets";
 
-export type Mood = "day" | "late" | "dusk" | "night" | "study" | "hall" | "sunset" | "pink";
+export type Mood = "day" | "late" | "dusk" | "night" | "study" | "hall" | "sunset" | "pink" | "moon" | "dawn" | "feast" | "golden";
 
 interface MoodDef {
   sun: number;
@@ -28,6 +28,10 @@ const MOODS: Record<Mood, MoodDef> = {
   study: { sun: 0xffe6bc, sunI: 3.4, dir: [-0.35, 0.95, 1.0], hemi: [0xfff0dc, 0xd8b080, 1.65], points: [[0.5, 1.6, -2.1, 0xffb868, 2.2, 3.5], [-1.2, 2.2, 1.6, 0xffe6c4, 4, 7]], sky: DAY_SKY, fog: [0xe6c890, 24, 90], exposure: 1, bloom: 0.25, vignette: 0.32 },
   hall: { sun: 0xffdca6, sunI: 2.5, dir: [0.25, 1.1, 0.85], hemi: [0xffecca, 0xd8a870, 1.45], points: [[0, 2.7, -2.6, 0xffc888, 7, 7], [0, 2.7, 1.8, 0xffd09a, 6, 8]], sky: DAY_SKY, fog: [0xe6c890, 24, 90], exposure: 1, bloom: 0.3, vignette: 0.34 },
   sunset: { sun: 0xffc688, sunI: 3.4, dir: [0.1, 0.2, -1], hemi: [0xf8dcd2, 0xc4a4aa, 2.05], points: [], sky: { top: 0xbf8078, mid: 0xe8aa7a, low: 0xfcd592, cloud: 0xf9c4a0, shade: 0xb97a78, amount: 0.46, sun: 0xffe6b4, sunPower: 0.8 }, fog: [0xe8bc94, 34, 170], exposure: 1, bloom: 0.16, vignette: 0.24 },
+  moon: { sun: 0xa9c4ff, sunI: 2.0, dir: [-0.55, 1, 0.75], hemi: [0x7f9ff0, 0x5c5684, 1.3], points: [], sky: { top: 0x061a40, mid: 0x0d3068, low: 0x2b5c94, cloud: 0x3a659c, shade: 0x17386a, amount: 0.2, stars: 1 }, fog: [0x1c3a68, 14, 80], exposure: 1.05, bloom: 0.35, vignette: 0.35 },
+  dawn: { sun: 0xffcf98, sunI: 4.0, dir: [0.75, 0.5, 0.8], hemi: [0xe6dcf4, 0xdcae88, 1.75], points: [], sky: { top: 0x5a8fd4, mid: 0xb9b6d8, low: 0xffcf9e, cloud: 0xffe2c4, shade: 0xc9a0a8, amount: 0.44 }, fog: [0xf0cfae, 24, 110], exposure: 1, bloom: 0.18, vignette: 0.22 },
+  feast: { sun: 0xb4bcff, sunI: 1.3, dir: [0.4, 1, 0.7], hemi: [0x8f90e6, 0xb88468, 1.4], points: [[0, 3.0, 0.2, 0xffa858, 7, 10], [-1.4, 2.9, 10.2, 0xffb468, 6, 9]], sky: { top: 0x101f52, mid: 0x37407e, low: 0xa8707c, cloud: 0x6a5c8c, shade: 0x2c2f64, amount: 0.3, stars: 0.8 }, fog: [0x463f68, 16, 80], exposure: 1.05, bloom: 0.26, vignette: 0.32 },
+  golden: { sun: 0xffdcaa, sunI: 4.3, dir: [-0.75, 0.62, 0.7], hemi: [0xf4e4dc, 0xdcb080, 1.8], points: [], sky: { top: 0x3f86d0, mid: 0x9cc0e0, low: 0xffe2a8, cloud: 0xfff2d8, shade: 0xe8b890, amount: 0.46 }, fog: [0xf4dcb0, 26, 130], exposure: 1, bloom: 0.16, vignette: 0.24 },
   pink: { sun: 0xffd096, sunI: 3.6, dir: [0.32, 0.42, -1], hemi: [0xf4d6de, 0xd8b0a0, 2.0], points: [], sky: { top: 0xa86f88, mid: 0xcf94a4, low: 0xecbcb0, cloud: 0xe3a9b2, shade: 0xa87890, amount: 0.5 }, fog: [0xdca49c, 18, 80], exposure: 1, bloom: 0.2, vignette: 0.25 },
 };
 
@@ -161,7 +165,7 @@ export class Stage {
   private agedParts: THREE.Object3D[] = [];
   private sun = new THREE.DirectionalLight(0xffffff, 3);
   /** Weak light from beside the lens so faces turned from the sun stay readable. */
-  private fill = new THREE.DirectionalLight(0xffe9d2, 0.7);
+  readonly fill = new THREE.DirectionalLight(0xffe9d2, 0.7);
   private hemi = new THREE.HemisphereLight(0xffffff, 0xffffff, 1);
   private pts = [new THREE.PointLight(0xffffff, 0), new THREE.PointLight(0xffffff, 0)];
   private fog = new THREE.Fog(0xffffff, 20, 100);
@@ -358,9 +362,9 @@ export class Stage {
     this.exposure = lerp(a.exposure, b.exposure, k);
     this.post.bloom = lerp(a.bloom, b.bloom, k);
     this.post.vignette = lerp(a.vignette, b.vignette, k);
-    const night = name === "night" ? 1 : to === "night" ? k : name === "sunset" || name === "pink" ? 0.8 : 0;
+    const night = name === "night" || name === "moon" || name === "feast" ? 1 : to === "night" || to === "moon" ? k : name === "sunset" || name === "pink" ? 0.8 : 0;
     this.windows.forEach((w) => w.color.setRGB(lerp(0.045, 2.3, night), lerp(0.022, 1.35, night), lerp(0.012, 0.42, night)));
-    this.fill.intensity = name === "night" ? 0.22 : name === "sunset" ? 0.35 : 0.85;
+    this.fill.intensity = name === "night" || name === "moon" ? 0.22 : name === "feast" ? 0.5 : name === "sunset" ? 0.35 : 0.85;
     this.court.fire.visible = true;
     this.sky.mesh.visible = true;
   }

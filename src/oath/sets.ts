@@ -247,7 +247,7 @@ function shelf(w: number, color: number, stuff: "bowls" | "books" | "mixed", see
 }
 
 /** One old-town house, front at z = 0 facing +z. */
-function house(w: number, h: number, d: number, seed: number, o: { door?: number; win?: number; plain?: boolean; m?: number } = {}): THREE.Group {
+export function house(w: number, h: number, d: number, seed: number, o: { door?: number; win?: number; plain?: boolean; m?: number } = {}): THREE.Group {
   const g = new THREE.Group();
   const m = plaster(o.m ?? seed % 3);
   g.add(block(0, h / 2 - 0.1, -d / 2, w, h + 0.2, d, m, 0.08));
