@@ -12,9 +12,11 @@
     "preview:hyperframes": "npm run build:hyperframes && cd hyperframes && hyperframes preview",
     "render:hyperframes": "npm run build:hyperframes && cd hyperframes && hyperframes render -o ../out/lumen-grove-hyperframes.mp4",
     "lint:hyperframes": "npm run build:hyperframes && cd hyperframes && hyperframes lint .",
-    "build:preview": "esbuild preview/main.ts --bundle --format=esm --outfile=preview/main.js",
+    "build:preview": "esbuild preview/main.ts --bundle --format=esm --outfile=preview/main.js && esbuild preview-jar/main.ts --bundle --format=esm --outfile=preview-jar/main.js",
     "stills": "npm run build:preview && node scripts/still.mjs",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "render:jar": "remotion render JarOfGold out/jar-of-gold.mp4 --concurrency=1",
+    "render:jar:draft": "remotion render JarOfGoldDraft out/jar-of-gold-draft.mp4"
   },
   "repository": {
     "type": "git",
@@ -26,6 +28,7 @@
   "homepage": "https://github.com/helloihsan07-collab/studious-enigma#readme",
   "license": "ISC",
   "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
     "@remotion/cli": "^4.0.551",
     "gsap": "^3.15.1",
     "react": "^19.3.1",
