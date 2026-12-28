@@ -31,7 +31,7 @@ async function findBrowser() {
 const browserPath = opt("browser", process.env.GROVE_BROWSER) ?? (await findBrowser());
 
 const root = resolve(".");
-const types = { ".html": "text/html", ".js": "text/javascript", ".png": "image/png" };
+const types = { ".html": "text/html", ".js": "text/javascript", ".png": "image/png", ".css": "text/css", ".woff2": "font/woff2", ".woff": "font/woff" };
 const server = createServer(async (req, res) => {
   try {
     const path = join(root, decodeURIComponent(new URL(req.url, "http://x").pathname));
@@ -53,12 +53,26 @@ const browser = await puppeteer.launch({
 });
 await mkdir(outDir, { recursive: true });
 try {
+  let page;
   for (const t of times) {
-    const page = await browser.newPage();
+    // Pages that expose window.__film are built once and then asked for each time in turn.
+    if (page && (await page.evaluate(() => !!window.__film))) {
+      const ms = await page.evaluate((x) => {
+        const a = performance.now();
+        window.__film.renderAt(x);
+        window.__png = document.getElementById("grove").toDataURL("image/png");
+        return Math.round(performance.now() - a);
+      }, t);
+      const data = await page.evaluate(() => window.__png);
+      await writeFile(join(outDir, `t${String(t).replace(".", "_")}.png`), Buffer.from(data.split(",")[1], "base64"));
+      console.log(`t=${t} ${ms}ms`);
+      continue;
+    }
+    page = await browser.newPage();
     page.on("console", (m) => console.log("[page]", m.text()));
     page.on("pageerror", (e) => console.log("[pageerror]", e.message));
     await page.setViewport({ width, height });
-    await page.goto(`http://localhost:${port}/${pageDir}/?t=${t}&w=${width}&h=${height}&q=${quality}&debug=${debug}`);
+    await page.goto(`http://localhost:${port}/${pageDir}${pageDir.endsWith(".html") ? "" : "/"}?t=${t}&w=${width}&h=${height}&q=${quality}&debug=${debug}`);
     await page.waitForFunction(() => window.__grove && window.__grove.state !== "loading", { timeout: 0, polling: 500 });
     const status = await page.evaluate(() => window.__grove);
     console.log(`t=${t}`, JSON.stringify(status));
@@ -68,7 +82,10 @@ try {
       await writeFile(file, Buffer.from(data.split(",")[1], "base64"));
       console.log("wrote", file);
     }
-    await page.close();
+    if (!(await page.evaluate(() => !!window.__film))) {
+      await page.close();
+      page = undefined;
+    }
   }
 } finally {
   await browser.close();

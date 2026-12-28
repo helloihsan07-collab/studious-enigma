@@ -63,3 +63,24 @@ npm run stills -- --page preview-jar --t 25 --t 66   # stills of any moment
 - `src/jar/index.ts`: the director that stages and poses every beat from time
 - `src/jar/figure.ts`, `props.ts`, `sets.ts`: characters, props and sets
 - `remotion/jar/`: the `JarOfGold` composition and its captions
+
+## You First
+
+A 131-second vertical story film: a couple who each swear not to speak until the
+other does, and the scholar who spots the way out. Toy-like Three.js characters
+with expressive faces act out about forty shots across a courtyard, a market
+street, two studies and a sunset roof, with word-by-word captions in Remotion.
+
+```bash
+npm run render:oath                                              # silent, 720x1280 at 30 fps
+npm run render:oath -- --props='{"soundtrack":"narration.m4a"}'  # with a narration file placed in public/
+npm run build:oath && npm run stills -- --page preview-oath/film.html --t 33 --t 77 --w 720 --h 1280
+```
+
+- `src/oath/shots.ts`: every shot, staged and filmed from the time alone
+- `src/oath/stage.ts`: cast, props, light moods and the camera
+- `src/oath/actor.ts`: the poseable characters; `props.ts` and `sets.ts` hold everything around them
+- `src/oath/words.ts`, `captions.ts`: narration timings and which words land large
+- `remotion/oath/`: the `YouFirst` composition, captions and end card
+
+The narration itself is not in the repository; captions are timed to it.

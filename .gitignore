@@ -5,4 +5,7 @@ hyperframes/renders/
 hyperframes/.hyperframes/
 preview/main.js
 preview-jar/main.js
+preview-oath/*.js
+preview-oath/*.css
+public/you-first-narration.*
 .DS_Store
