@@ -64,7 +64,7 @@ export function skyDome(p: SkyParams): THREE.Mesh {
 }
 
 /** A crescent moon drawn on a camera-facing quad. */
-export function crescentMoon(): THREE.Mesh {
+export function crescentMoon(power = 5): THREE.Mesh {
   const mat = new THREE.ShaderMaterial({
     transparent: true,
     depthWrite: false,
@@ -78,7 +78,7 @@ export function crescentMoon(): THREE.Mesh {
         float bite = smoothstep( 0.44, 0.41, length( p - vec2( 0.2, 0.12 ) ) );
         float moon = disc * ( 1.0 - bite );
         float halo = exp( -length( p ) * 3.2 ) * 0.35;
-        vec3 c = vec3( 1.0, 0.95, 0.8 ) * moon * 5.0 + vec3( 0.6, 0.7, 1.0 ) * halo;
+        vec3 c = vec3( 1.0, 0.95, 0.8 ) * moon * ${power.toFixed(1)} + vec3( 0.6, 0.7, 1.0 ) * halo;
         gl_FragColor = vec4( c, clamp( moon + halo, 0.0, 1.0 ) );
       }
     `,

@@ -19,7 +19,10 @@
     "render:jar:draft": "remotion render JarOfGoldDraft out/jar-of-gold-draft.mp4",
     "build:oath": "esbuild preview-oath/film.ts preview-oath/cast.ts --bundle --format=esm --outdir=preview-oath --loader:.woff2=dataurl --loader:.woff=empty",
     "render:oath": "remotion render YouFirst out/you-first.mp4 --concurrency=1",
-    "render:oath:draft": "remotion render YouFirstDraft out/you-first-draft.mp4"
+    "render:oath:draft": "remotion render YouFirstDraft out/you-first-draft.mp4",
+    "build:gold": "esbuild preview-gold/film.ts --bundle --format=esm --outdir=preview-gold",
+    "render:gold": "remotion render HiddenGold out/hidden-gold.mp4 --concurrency=1",
+    "render:gold:draft": "remotion render HiddenGoldDraft out/hidden-gold-draft.mp4"
   },
   "repository": {
     "type": "git",

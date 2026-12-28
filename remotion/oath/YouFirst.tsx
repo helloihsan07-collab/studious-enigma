@@ -5,42 +5,11 @@ import "@fontsource/cormorant-garamond/600.css";
 import { useState } from "react";
 import { AbsoluteFill, Audio, Easing, continueRender, delayRender, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { CAPTIONS, CARD_AT } from "../../src/oath/captions";
+import { createOathFilm } from "../../src/oath";
 import { OathCanvas } from "./OathCanvas";
+import { WordCaption, YELLOW } from "./WordCaption";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const YELLOW = "#ffd23f";
-
-const Caption: React.FC = () => {
-  const { fps, width } = useVideoConfig();
-  const t = useCurrentFrame() / fps;
-  const i = CAPTIONS.findIndex((c) => t >= c.start - 0.02 && t < c.end - 0.02);
-  if (i < 0) return null;
-  const c = CAPTIONS[i];
-  const u = width / 720;
-  const pop = interpolate(t - c.start, [-0.02, 0.07, 0.14], [0.78, c.strong ? 1.1 : 1.04, 1], clamp);
-  const size = (c.strong ? 58 : 44) * u;
-  return (
-    <AbsoluteFill>
-      <div style={{ position: "absolute", top: "74%", left: 0, right: 0, textAlign: "center", transform: `translateY(-50%) rotate(${c.strong ? (i % 2 ? 3 : -3) : 0}deg) scale(${pop})` }}>
-        <span
-          style={{
-            fontFamily: "Poppins",
-            fontWeight: 800,
-            fontSize: size,
-            lineHeight: 1.1,
-            color: c.strong ? YELLOW : "#fff",
-            WebkitTextStroke: `${9 * u}px #15100c`,
-            paintOrder: "stroke fill",
-            strokeLinejoin: "round",
-            textShadow: `0 ${5 * u}px ${9 * u}px rgba(0,0,0,0.45)`,
-          }}
-        >
-          {c.text}
-        </span>
-      </div>
-    </AbsoluteFill>
-  );
-};
 
 const Star: React.FC<{ size: number }> = ({ size }) => (
   <svg width={size} height={size} viewBox="-50 -50 100 100" fill="none" stroke="#dfa928" strokeLinejoin="round">
@@ -104,9 +73,9 @@ export const YouFirst: React.FC<{ soundtrack: string | null }> = ({ soundtrack }
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
       <AbsoluteFill style={blur > 0 ? { filter: `blur(${blur}px)`, transform: `scale(${1 + blur / 300})` } : undefined}>
-        <OathCanvas />
+        <OathCanvas create={createOathFilm} />
       </AbsoluteFill>
-      <Caption />
+      <WordCaption captions={CAPTIONS} />
       <EndCard />
       {soundtrack ? <Audio src={staticFile(soundtrack)} /> : null}
     </AbsoluteFill>

@@ -84,3 +84,20 @@ npm run build:oath && npm run stills -- --page preview-oath/film.html --t 33 --t
 - `remotion/oath/`: the `YouFirst` composition, captions and end card
 
 The narration itself is not in the repository; captions are timed to it.
+
+## Hidden Gold
+
+A 90-second vertical film in the style of You First: a buyer digs up a jar of gold
+in his new olive grove and insists on giving it back. It reuses that film's
+characters, sets and captions, and adds the grove, a cutaway of the buried jar and
+a lantern-lit wedding.
+
+```bash
+npm run render:gold                                              # with sound, 720x1280 at 30 fps
+npm run build:gold && npm run stills -- --page preview-gold/film.html --t 17 --t 77 --w 720 --h 1280
+```
+
+- `src/gold/shots.ts`: every shot, staged and filmed from the time alone
+- `src/gold/stage.ts`, `sets.ts`, `props.ts`: the new cast, places and props
+- `src/gold/words.ts`, `captions.ts`: narration timings and which words land large
+- `scripts/hidden-gold/`: `narrate.py` speaks the script with the Kokoro voice model, `mix.py` adds ambience and effects
