@@ -5,7 +5,7 @@ import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
-const FULLSCREEN_VERT = /* glsl */ `
+export const FULLSCREEN_VERT = /* glsl */ `
   varying vec2 vUv;
   void main() {
     vUv = uv;
@@ -13,7 +13,7 @@ const FULLSCREEN_VERT = /* glsl */ `
   }
 `;
 
-const COMMON = /* glsl */ `
+export const COMMON = /* glsl */ `
   #define PI 3.141592653589793
   #define HALF_PI 1.5707963267948966
   uniform sampler2D tDepth;
@@ -31,7 +31,7 @@ const COMMON = /* glsl */ `
  * for several screen-space slices per pixel it finds the two horizon angles,
  * then integrates cosine-weighted visibility against the projected normal.
  */
-const GTAO_FRAG = /* glsl */ `
+export const GTAO_FRAG = /* glsl */ `
   #define SLICES 4
   #define STEPS 7
   ${COMMON}
@@ -162,7 +162,7 @@ const VOLUME_FRAG = /* glsl */ `
 `;
 
 /** Depth-aware blur used to denoise the half-resolution AO and volume buffers. */
-const BILATERAL_FRAG = /* glsl */ `
+export const BILATERAL_FRAG = /* glsl */ `
   uniform sampler2D tInput;
   uniform sampler2D tDepth;
   uniform vec2 texel;

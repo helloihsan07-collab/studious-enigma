@@ -1,0 +1,37 @@
+import * as THREE from "three";
+import { ARMS, hanifa, husband, sufyan, townsman, wife } from "../src/oath/actor";
+import { kilim } from "../src/oath/textures";
+
+// Character sheet used while designing the cast.
+const canvas = document.getElementById("grove") as HTMLCanvasElement;
+const r = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+r.setSize(1400, 900, false);
+r.toneMapping = THREE.NeutralToneMapping;
+r.shadowMap.enabled = true;
+const s = new THREE.Scene();
+s.background = new THREE.Color(0xd9b98a);
+const cam = new THREE.PerspectiveCamera(30, 1400 / 900, 0.1, 50);
+const sun = new THREE.DirectionalLight(0xfff0d8, 3.2);
+sun.position.set(3, 5, 5);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+s.add(sun, new THREE.HemisphereLight(0xcfe2ff, 0xc89a62, 1.3));
+const rug = new THREE.Mesh(new THREE.PlaneGeometry(6, 3.8), new THREE.MeshStandardMaterial({ map: kilim("red") }));
+rug.rotation.x = -Math.PI / 2;
+rug.receiveShadow = true;
+s.add(rug);
+const w: { __grove: unknown } = window as never;
+const put = (a: ReturnType<typeof husband>, x: number, z: number, f: number) => (s.add(a.root), a.at(x, z, f));
+put(husband(), -1.7, 0, 0.2).pose({ ...ARMS.cross, brow: -0.6, lids: 0.3 });
+put(wife(), -1.0, 0, -0.1).pose({ R: [-0.12, 0.5, 0.3], brow: 0.7, mouth: 0.6, lids: 0.05 });
+put(husband(), -0.3, 0.1, 0).pose({ sit: 1, mouth: 1, brow: 0.8, L: [0.3, 0.4, 0.3], R: [-0.3, 0.4, 0.3], lids: 0 });
+put(wife(), 0.45, 0.1, 0.5).pose({ sit: 1, gaze: [-0.5, 0], lids: 0.35 });
+put(sufyan(), 1.1, 0, 0).pose({});
+put(hanifa(), 1.75, 0, -0.2).pose({ sit: 1 });
+put(townsman(1), 2.4, -0.4, -0.3).pose({ smile: 1 });
+put(townsman(3), -2.4, -0.4, 0.3).pose({ walk: 1, walkAmt: 1 });
+const close = new URLSearchParams(location.search).get("t") === "1";
+cam.position.set(close ? -1.35 : 0, close ? 1.35 : 1.5, close ? 2.3 : 7.2);
+cam.lookAt(close ? -1.35 : 0, close ? 1.25 : 0.85, 0);
+r.render(s, cam);
+w.__grove = { state: "done" };
