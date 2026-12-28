@@ -1,2 +1,47 @@
-# studious-enigma
-nth
+# Lumen Grove
+
+A 30-second 3D film: dawn over a lake valley, fractal trees growing on the
+shore, light shafts through the canopy and a crystal island that ignites at the
+end. The scene is plain [Three.js](https://threejs.org) and draws every frame
+from time alone, so the same code renders in both
+[Remotion](https://www.remotion.dev) and [Hyperframes](https://hyperframes.heygen.com).
+
+| Technique | Where |
+| --- | --- |
+| Displacement mapping | `src/scene/terrain.ts`: a 420² plane displaced on the GPU by a baked fBm height map (shadows inherit it) |
+| Procedural textures | `src/scene/textures.ts`: terrain albedo/normal/roughness, bark, leaves, flow map, all generated at load |
+| Fractal trees | `src/scene/trees.ts`: recursive branching, one instanced tapered cylinder per branch, grown and swayed from time |
+| Alpha masking | Leaf cards cut out with `alphaTest` (shadows too); captions revealed with CSS alpha-mask wipes |
+| Soft shadows (PCSS) | `src/scene/pcss.ts`: blocker search + variable-radius PCF patched into three's shadow chunk |
+| Ambient occlusion (GTAO) | `src/scene/pipeline.ts`: horizon-based GTAO from the depth buffer, bilateral denoise |
+| Planar reflection | `src/scene/water.ts`: mirrored-camera `Reflector` with ripple distortion, Fresnel, glint and foam |
+| Flow-map particle system | `src/scene/particles.ts`: 7,000 GPU particles integrated through a curl-noise flow map in the vertex shader |
+| Volumetric lighting | `src/scene/pipeline.ts`: raymarched height fog sampling the sun's shadow map for light shafts |
+| Emissive + bloom | `src/scene/crystals.ts` with an `UnrealBloomPass` threshold bloom |
+
+## Run it
+
+```bash
+npm install
+npx remotion browser ensure      # headless Chrome for Remotion and the stills script
+
+npm run studio                   # Remotion Studio preview
+npm run render:remotion          # out/lumen-grove-remotion.mp4 (1080p30)
+npm run render:hyperframes       # out/lumen-grove-hyperframes.mp4 (1080p30)
+npm run stills -- --t 10 --t 21 --w 1920 --h 1080   # PNG stills in out/stills
+```
+
+`--debug 1` on the stills script shows the GTAO buffer and `--debug 2` the
+volumetric scattering buffer.
+
+Without a GPU, Chrome falls back to SwiftShader (`remotion.config.ts` selects
+`swangle`); a 1080p frame takes about 5–6 s on 4 CPU cores, so a full render
+takes well over an hour.
+
+## Layout
+
+- `src/scene/`: the shared scene; `createGrove(canvas, { width, height })` returns `renderAt(seconds)`
+- `src/scene/timeline.ts`: duration and chapter captions used by both renderers
+- `remotion/`: Remotion compositions (`LumenGrove` 1080p, `LumenGroveDraft` 540p) with React captions
+- `hyperframes/`: Hyperframes composition; the scene draws on `hf-seek`, captions run on a GSAP timeline
+- `preview/`, `scripts/still.mjs`: still-frame harness for reviewing shots

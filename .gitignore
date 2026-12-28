@@ -1,0 +1,7 @@
+node_modules/
+out/
+hyperframes/lib/
+hyperframes/renders/
+hyperframes/.hyperframes/
+preview/main.js
+.DS_Store
