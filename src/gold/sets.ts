@@ -86,6 +86,8 @@ export class Grove {
   readonly group = new THREE.Group();
   /** Out of the way for wide shots from the front. */
   readonly near = new THREE.Group();
+  /** Stones right behind the digging spot, which low shots can do without. */
+  readonly behind = new THREE.Group();
   private patch: THREE.Mesh;
   private last = -1;
   constructor() {
@@ -152,8 +154,9 @@ export class Grove {
       const o = mesh(metreUV(new THREE.DodecahedronGeometry(1, 1), 0.3), st, x, s * 0.3, z);
       o.scale.set(s * 1.3, s * 0.8, s);
       o.rotation.y = i;
-      g.add(o);
+      (Math.abs(x - PIT.x) < 1 && z > -6 && z < PIT.z ? this.behind : g).add(o);
     }
+    g.add(this.behind);
     // Hills, a village and palms beyond the wall
     const hill = [0xb9a566, 0x9faa62, 0xcdb478, 0x8c9c58];
     for (let i = 0; i < 11; i++) {

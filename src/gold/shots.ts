@@ -26,6 +26,7 @@ const WALK = 7.6;
 function grove(g: GoldStage, depth = 0) {
   g.show(g.grove.group);
   g.grove.dig(depth);
+  g.grove.behind.visible = true;
 }
 
 /** The buyer digs behind the hole, facing the lens. Returns the moments soil flew. */
@@ -298,7 +299,7 @@ export const SHOTS: Shot[] = [
       const away = smooth(24.8, 25.25, t);
       const hover = 0.02 * Math.sin(t * 9) * near;
       const to = (s: number) => V(PIT.x + s * 0.36, 0.72, PIT.z - 0.62).lerp(V(PIT.x + s * 0.17, 0.68 + hover, PIT.z - 0.34), near).lerp(V(PIT.x + s * 0.12, 0.72, PIT.z - 0.66), away);
-      g.grab(g.H, { sit: 1, lift: lerp(0.45, 0.12, kneel), lean: lerp(0.1, 0.26, near) + 0.05, pitch: lerp(0.12, -0.02, away), brow: lerp(0.9, 0.5, away), lids: lerp(0, 0.12, away), mouth: lerp(0.35, 0, away), smile: away * 0.35, gaze: [0, lerp(-0.34, -0.2, away)], tilt: away * 0.06, curl: 0.12 }, to(1), to(-1), 1);
+      g.grab(g.H, { sit: 1, lift: lerp(0.17, 0.12, kneel), lean: lerp(0.1, 0.26, near) + 0.05, pitch: lerp(0.12, -0.02, away), brow: lerp(0.9, 0.5, away), lids: lerp(0, 0.12, away), mouth: lerp(0.35, 0, away), smile: away * 0.35, gaze: [0, lerp(-0.34, -0.2, away)], tilt: away * 0.06, curl: 0.12 }, to(1), to(-1), 1);
       g.goat.at(1.75, -0.95, -0.75, t, false);
       g.shoot([23.3, 0.1, 1.25, 3.5, PIT.x, 0.68, 0, 36], [26.45, 0.22, 1.02, 2.75, PIT.x, 0.66, 0, 35]);
     },
@@ -398,7 +399,7 @@ export const SHOTS: Shot[] = [
       g.act(g.folk[1], { ...happy, R: [-0.3, 0.6 + 0.08 * Math.sin(t * 9), 0.15], curl: 0.05 }, 2);
       g.folk[3].at(-1.35, -2.6, 0.9);
       g.act(g.folk[3], { ...happy, L: [0.1, 0.2, 0.3], R: [-0.1, 0.2, 0.3], yaw: 0.2 }, 3);
-      g.hens[0].at(0.85, 1.0 + s * 0.2, 0.4, t);
+      g.hens[0].at(-0.95, -3.4, 0.6, t);
       g.shoot([37.95, 0.5, 1.15, 1.6, 0.0, 1.35, -5, 40], [40.2, 0.35, 1.15, 4.4, 0.0, 1.15, -0.5, 38]);
     },
   },
@@ -721,6 +722,7 @@ export const SHOTS: Shot[] = [
     at: 83.2,
     run(g, t) {
       grove(g);
+      g.grove.behind.visible = false;
       g.mood("golden", 0, 0, 8);
       const J = V(0.25, 0, 1.3);
       g.put(g.jar.group, J, 0, 0, 0, 1);
