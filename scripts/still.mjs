@@ -18,6 +18,7 @@ const width = Number(opt("w", 1280));
 const height = Number(opt("h", 720));
 const quality = opt("q", "final");
 const debug = opt("debug", "0");
+const pageDir = opt("page", "preview");
 const outDir = resolve(opt("out", "out/stills"));
 async function findBrowser() {
   // \`npx remotion browser ensure\` downloads chrome-headless-shell here.
@@ -57,7 +58,7 @@ try {
     page.on("console", (m) => console.log("[page]", m.text()));
     page.on("pageerror", (e) => console.log("[pageerror]", e.message));
     await page.setViewport({ width, height });
-    await page.goto(`http://localhost:${port}/preview/?t=${t}&w=${width}&h=${height}&q=${quality}&debug=${debug}`);
+    await page.goto(`http://localhost:${port}/${pageDir}/?t=${t}&w=${width}&h=${height}&q=${quality}&debug=${debug}`);
     await page.waitForFunction(() => window.__grove && window.__grove.state !== "loading", { timeout: 0, polling: 500 });
     const status = await page.evaluate(() => window.__grove);
     console.log(`t=${t}`, JSON.stringify(status));

@@ -45,3 +45,21 @@ takes well over an hour.
 - `remotion/`: Remotion compositions (`LumenGrove` 1080p, `LumenGroveDraft` 540p) with React captions
 - `hyperframes/`: Hyperframes composition; the scene draws on `hf-seek`, captions run on a GSAP timeline
 - `preview/`, `scripts/still.mjs`: still-frame harness for reviewing shots
+
+## The Jar of Gold
+
+A second, 78-second film tells a short parable: two honest men, a jar of gold
+found in an olive grove, and an elder's ruling that joins their families. It
+is a stylised Three.js story (poseable figures, six sets, painted canvas
+textures, soft shadows, bloom on the gold and lanterns) with the script set as
+serif captions in Remotion.
+
+```bash
+npm run render:jar         # out/jar-of-gold.mp4 (1080p30)
+npm run stills -- --page preview-jar --t 25 --t 66   # stills of any moment
+```
+
+- `src/jar/story.ts`: shot list and the script's captions, line by line
+- `src/jar/index.ts`: the director that stages and poses every beat from time
+- `src/jar/figure.ts`, `props.ts`, `sets.ts`: characters, props and sets
+- `remotion/jar/`: the `JarOfGold` composition and its captions
